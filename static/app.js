@@ -86,6 +86,7 @@ function showLogPopup(msg) {
     <span class="ip">${msg.src_ip} → ${msg.dst_ip}</span><br>
     <span class="country">${msg.geo?.country || ''}</span>
     <span class="hostname">${msg.geo?.hostname || ''}</span><br>
+    <span class="a.k.a.">${msg.geo?.aliases.join(", ") || ''}</span><br>
     <span class="size">${msg.size || ''}B</span>
     <span style="float:right;font-size:13px;color:#0ff;">${time}</span>
   `;
@@ -127,6 +128,7 @@ function addMarker(ip, lat, lon, msg, isMe = false) {
        <b>Country:</b> ${msg.geo.country || ''}<br>
        <b>ISP:</b> ${msg.geo.isp || ''}<br>
        <b>Hostname:</b> ${msg.geo.hostname || ''}<br>
+       <b>a.k.a:</b> ${msg.geo.aliases.join(", ") || ''}<br>
        <b>Size:</b> ${msg.size || ''} bytes`,
       { autoClose: false, closeOnClick: false }
     );
